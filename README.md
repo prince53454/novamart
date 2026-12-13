@@ -1,5 +1,7 @@
 # NOVAMART
 
+Live demo: https://novamart-ui3n.onrender.com
+
 A multi-category e-commerce store: React client, Express API, MongoDB with Mongoose.
 
 ## What is here
