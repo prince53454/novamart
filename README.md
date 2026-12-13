@@ -1,5 +1,7 @@
 # NOVAMART
 
+<div align="center"><img src="https://raw.githubusercontent.com/coding418/matrix-code-rain/main/img/title-sequence.gif" alt="Matrix" width="100%" /></div>
+
 Live demo: https://novamart-ui3n.onrender.com
 
 A multi-category e-commerce store: React client, Express API, MongoDB with Mongoose.
