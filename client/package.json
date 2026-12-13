@@ -1,6 +1,7 @@
 {
   "name": "novamart-client",
   "version": "1.0.0",
+  "description": "NOVAMART React client (Vite + Tailwind).",
   "private": true,
   "type": "module",
   "scripts": {
