@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-12T14:29:07.914Z",
+  "target": ".",
+  "depth": "standard",
+  "type": "all",
+  "summary": {
+    "critical": 0,
+    "high": 6,
+    "medium": 0,
+    "low": 0,
+    "total": 6
+  },
+  "incomplete": true,
+  "skipped": {
+    "deps": "npm audit failed (ENOLOCK): This command requires an existing lockfile. Create one with `npm i --package-lock-only`, or use your package manager's audit."
+  },
+  "findings": [
+    {
+      "severity": "high",
+      "type": "Hardcoded Secret",
+      "location": "server\\src\\routes\\account.js:36",
+      "description": "Hardcoded Password"
+    },
+    {
+      "severity": "high",
+      "type": "Hardcoded Secret",
+      "location": "server\\src\\routes\\account.js:37",
+      "description": "Hardcoded Password"
+    },
+    {
+      "severity": "high",
+      "type": "Hardcoded Secret",
+      "location": "server\\src\\routes\\account.js:38",
+      "description": "Hardcoded Password"
+    },
+    {
+      "severity": "high",
+      "type": "Hardcoded Secret",
+      "location": "server\\src\\utils\\validate.js:21",
+      "description": "Hardcoded Password"
+    },
+    {
+      "severity": "high",
+      "type": "Hardcoded Secret",
+      "location": "server\\src\\utils\\validate.js:23",
+      "description": "Hardcoded Password"
+    },
+    {
+      "severity": "high",
+      "type": "Hardcoded Secret",
+      "location": "server\\src\\utils\\validate.js:24",
+      "description": "Hardcoded Password"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+import mongoose from 'mongoose';
+
+const orderItemSchema = new mongoose.Schema(
+  {
+    product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
+    name: String,
+    slug: String,
+    brand: String,
+    image: String,
+    variant: { type: Object, default: {} },
+    unitPrice: { type: Number, required: true },
+    unitMrp: { type: Number, required: true },
+    quantity: { type: Number, required: true, min: 1 },
+    lineTotal: { type: Number, required: true },
+  },
+  { _id: true }
+);
+
+const orderSchema = new mongoose.Schema(
+  {
+    orderNumber: { type: String, unique: true, index: true },
+    customer: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    email: { type: String, required: true },
+    items: { type: [orderItemSchema], default: [] },
+    address: {
+      fullName: String,
+      phone: String,
+      pinCode: String,
+      house: String,
+      street: String,
+      landmark: String,
+      city: String,
+      state: String,
+      country: String,
+    },
+    shippingMethod: { type: String, enum: ['standard', 'express'], default: 'standard' },
+    paymentMethod: { type: String, enum: ['razorpay', 'cod', 'paylater'], default: 'razorpay' },
+    paymentStatus: { type: String, enum: ['pending', 'paid', 'failed', 'refunded'], default: 'pending' },
+    paymentReference: { type: String, default: '' },
+    razorpayOrderId: { type: String, default: '' },
+    status: {
+      type: String,
+      enum: [
+        'pending',
+        'confirmed',
+        'processing',
+        'packed',
+        'shipped',
+        'out_for_delivery',
+        'delivered',
+        'cancelled',
+        'return_requested',
+        'exchange_requested',
+        'returned',
+        'exchanged',
+        'refunded',
+      ],
+      default: 'pending',
+      index: true,
+    },
+    statusHistory: {
+      type: [{ status: String, note: String, at: { type: Date, default: Date.now } }],
+      default: [],
+    },
+    itemsTotal: { type: Number, required: true },
+    discount: { type: Number, default: 0 },
+    pointsRedeemed: { type: Number, default: 0 },
+    pointsDiscount: { type: Number, default: 0 },
+    pointsEarned: { type: Number, default: 0 },
+    pointsCredited: { type: Boolean, default: false },
+    couponCode: { type: String, default: '' },
+    shipping: { type: Number, default: 0 },
+    tax: { type: Number, default: 0 },
+    total: { type: Number, required: true },
+    estimatedDelivery: { type: Date },
+    trackingId: { type: String, default: '' },
+    cancelReason: { type: String, default: '' },
+    returnReason: { type: String, default: '' },
+    returnType: { type: String, enum: ['refund', 'exchange'], default: 'refund' },
+    returnPickupAt: { type: Date },
+    refundStatus: { type: String, enum: ['none', 'pending', 'processing', 'completed'], default: 'none' },
+    refundAmount: { type: Number, default: 0 },
+    refundedAt: { type: Date },
+    paymentPlan: { type: String, default: '' },
+    payLaterDueAt: { type: Date },
+  },
+  { timestamps: true }
+);
+
+export default mongoose.model('Order', orderSchema);

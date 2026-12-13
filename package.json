@@ -1,0 +1,14 @@
+{
+  "name": "novamart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NOVAMART e-commerce store: React client and Express API",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "seed": "npm --prefix server run seed",
+    "api": "npm --prefix server run dev",
+    "web": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "check": "node scripts/check.mjs && npm --prefix client run build"
+  }
+}
