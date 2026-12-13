@@ -5,8 +5,8 @@ import { env } from './config/env.js';
 const start = async () => {
   await connectDB();
   const app = createApp();
-  app.listen(env.PORT, '127.0.0.1', () => {
-    console.log(`[api] NOVAMART API on http://127.0.0.1:${env.PORT}`);
+  app.listen(env.PORT, '0.0.0.0', () => {
+    console.log(`[api] NOVAMART API on http://0.0.0.0:${env.PORT}`);
   });
 };
 
